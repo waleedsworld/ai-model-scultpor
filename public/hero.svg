@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1e3a8a"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#93c5fd"/>
+      <stop offset="1" stop-color="#c4b5fd"/>
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#5b21b6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.6">
+      <stop stop-color="#a78bfa" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" rx="24" fill="url(#bg)"/>
+  <rect width="640" height="480" rx="24" fill="url(#glow)"/>
+  <!-- floating dots -->
+  <circle cx="90" cy="90" r="4" fill="#ffffff" opacity="0.5"/>
+  <circle cx="560" cy="120" r="3" fill="#ffffff" opacity="0.4"/>
+  <circle cx="520" cy="380" r="5" fill="#ffffff" opacity="0.35"/>
+  <circle cx="120" cy="400" r="3" fill="#ffffff" opacity="0.45"/>
+  <!-- isometric cube -->
+  <g transform="translate(320,250)">
+    <polygon points="0,-120 104,-60 0,0 -104,-60" fill="url(#cubeTop)"/>
+    <polygon points="-104,-60 0,0 0,120 -104,60" fill="url(#cubeLeft)"/>
+    <polygon points="104,-60 0,0 0,120 104,60" fill="url(#cubeRight)"/>
+    <!-- wireframe accents -->
+    <polyline points="0,-120 0,0 0,120" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2" fill="none"/>
+    <polyline points="-104,-60 0,0 104,-60" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2" fill="none"/>
+  </g>
+  <text x="320" y="440" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#ffffff" opacity="0.9">prompt &#8594; 3D</text>
+</svg>

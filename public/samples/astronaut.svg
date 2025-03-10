@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f766e"/><stop offset="1" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <g transform="translate(200,150)">
+    <circle cx="0" cy="-10" r="52" fill="#ffffff" opacity="0.95"/>
+    <path d="M-30 -20 Q-10 -44 22 -30 Q34 -8 18 8 Q-10 20 -30 -2 Z" fill="#4338ca" opacity="0.85"/>
+    <circle cx="-58" cy="-8" r="10" fill="#ffffff" opacity="0.9"/>
+    <circle cx="58" cy="-8" r="10" fill="#ffffff" opacity="0.9"/>
+    <rect x="-34" y="42" width="68" height="30" rx="12" fill="#ffffff" opacity="0.9"/>
+  </g>
+  <text x="200" y="284" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#ffffff" opacity="0.9">Space Explorer</text>
+</svg>

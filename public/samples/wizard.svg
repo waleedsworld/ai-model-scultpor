@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <g transform="translate(200,158)" fill="#ffffff">
+    <polygon points="0,-92 34,-14 -34,-14" opacity="0.95"/>
+    <circle cx="0" cy="-92" r="7"/>
+    <circle cx="-10" cy="-50" r="4" fill="#7c3aed"/>
+    <circle cx="12" cy="-64" r="3" fill="#7c3aed"/>
+    <path d="M-34 -14 Q0 40 34 -14 Z" opacity="0.9"/>
+    <path d="M-30 6 Q0 60 30 6" stroke="#ffffff" stroke-width="10" fill="none" opacity="0.85"/>
+  </g>
+  <text x="200" y="284" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#ffffff" opacity="0.9">Fantasy Wizard</text>
+</svg>

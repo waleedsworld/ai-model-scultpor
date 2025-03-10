@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1d4ed8"/><stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <g transform="translate(200,150)" fill="#ffffff">
+    <rect x="-46" y="-58" width="92" height="74" rx="14" opacity="0.95"/>
+    <circle cx="-18" cy="-24" r="9" fill="#1d4ed8"/>
+    <circle cx="18" cy="-24" r="9" fill="#1d4ed8"/>
+    <rect x="-22" y="-2" width="44" height="8" rx="4" fill="#1d4ed8"/>
+    <rect x="-4" y="-84" width="8" height="20" opacity="0.9"/>
+    <circle cx="0" cy="-88" r="6" opacity="0.9"/>
+    <rect x="-40" y="22" width="80" height="46" rx="10" opacity="0.9"/>
+  </g>
+  <text x="200" y="284" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#ffffff" opacity="0.9">Robo Fighter</text>
+</svg>
