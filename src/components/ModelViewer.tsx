@@ -85,13 +85,16 @@ const ModelViewer: React.FC<ModelViewerProps> = ({
   // Loading state with improved visual hierarchy
   if (isLoading || isGeneratingImage || isGeneratingModel) {
     return (
-      <div className="relative w-full h-[400px] sm:h-[500px] rounded-xl overflow-hidden animate-fade-in bg-gradient-to-b from-background to-secondary/30">
+      <div className="relative w-full h-[400px] sm:h-[500px] rounded-xl overflow-hidden animate-fade-in bg-gradient-to-b from-background to-secondary/30" role="status" aria-live="polite">
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-secondary/20 backdrop-blur-sm">
-          <div className="relative">
-            <div className="h-16 w-16 rounded-xl border-4 border-primary border-t-transparent animate-spin"></div>
-            <div className="absolute -inset-1 rounded-xl bg-primary/10 blur-md animate-pulse-subtle"></div>
+          <div className="relative h-20 w-20" aria-hidden="true">
+            <div className="absolute inset-0 rounded-2xl border-2 border-primary/20"></div>
+            <div className="absolute inset-0 rounded-2xl border-2 border-transparent border-t-primary border-r-primary animate-spin motion-reduce:animate-none"></div>
+            <div className="absolute inset-2.5 rounded-xl border-2 border-transparent border-b-blue-400 border-l-blue-400 animate-spin motion-reduce:animate-none" style={{ animationDirection: 'reverse', animationDuration: '1.4s' }}></div>
+            <div className="absolute inset-6 rounded-lg bg-gradient-to-br from-primary to-blue-400 rotate-45 animate-pulse-subtle"></div>
+            <div className="absolute -inset-2 rounded-2xl bg-primary/15 blur-xl animate-pulse-slow"></div>
           </div>
-          <p className="mt-6 text-sm font-medium text-foreground">
+          <p className="mt-7 text-sm font-medium text-foreground">
             {isGeneratingImage ? "Generating your character image..." : 
              isGeneratingModel ? "Creating your 3D model..." : 
              "Generating your model..."}
@@ -134,10 +137,12 @@ const ModelViewer: React.FC<ModelViewerProps> = ({
           <div className="flex-1 flex items-center justify-center p-4 overflow-auto">
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-blue-400/20 rounded-lg blur opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              <img 
-                src={ensureHttps(imageUrl)} 
-                alt="Generated Character" 
-                className="relative max-w-full max-h-[320px] object-contain rounded-lg shadow-md" 
+              <img
+                src={ensureHttps(imageUrl)}
+                alt="AI-generated character image, ready to be turned into a 3D model"
+                loading="lazy"
+                decoding="async"
+                className="relative max-w-full max-h-[320px] object-contain rounded-lg shadow-md"
               />
             </div>
           </div>

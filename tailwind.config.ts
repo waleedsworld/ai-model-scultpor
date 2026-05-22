@@ -19,6 +19,20 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				display: ['"Bricolage Grotesque"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+				sans: ['"Instrument Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+				mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+			},
+			boxShadow: {
+				'glow-sm': '0 0 0 1px hsl(var(--primary) / 0.15), 0 4px 20px -4px hsl(var(--primary) / 0.25)',
+				'glow': '0 0 0 1px hsl(var(--primary) / 0.2), 0 8px 40px -8px hsl(var(--primary) / 0.35)',
+				'elevated': '0 1px 2px rgba(16,24,40,0.04), 0 12px 32px -8px rgba(16,24,40,0.16)',
+				'card-hover': '0 2px 4px rgba(16,24,40,0.05), 0 24px 48px -12px rgba(16,24,40,0.22)',
+			},
+			backgroundImage: {
+				'grid-fade': 'linear-gradient(to bottom, hsl(var(--foreground)/0.04) 1px, transparent 1px), linear-gradient(to right, hsl(var(--foreground)/0.04) 1px, transparent 1px)',
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
@@ -101,6 +115,30 @@ export default {
 				'pulse-subtle': {
 					'0%, 100%': { opacity: '1' },
 					'50%': { opacity: '0.8' }
+				},
+				'pulse-slow': {
+					'0%, 100%': { opacity: '0.35' },
+					'50%': { opacity: '0.15' }
+				},
+				'shimmer': {
+					'100%': { transform: 'translateX(100%)' }
+				},
+				'gradient-pan': {
+					'0%, 100%': { 'background-position': '0% 50%' },
+					'50%': { 'background-position': '100% 50%' }
+				},
+				'aurora-drift': {
+					'0%': { transform: 'translate3d(-4%, -2%, 0) scale(1)' },
+					'50%': { transform: 'translate3d(4%, 3%, 0) scale(1.08)' },
+					'100%': { transform: 'translate3d(-4%, -2%, 0) scale(1)' }
+				},
+				'rise-in': {
+					'0%': { opacity: '0', transform: 'translateY(16px)' },
+					'100%': { opacity: '1', transform: 'translateY(0)' }
+				},
+				'glow-ring': {
+					'0%, 100%': { 'box-shadow': '0 0 0 0 hsl(var(--primary) / 0.35)' },
+					'50%': { 'box-shadow': '0 0 0 8px hsl(var(--primary) / 0)' }
 				}
 			},
 			animation: {
@@ -111,7 +149,13 @@ export default {
 				'scale-in': 'scale-in 0.5s ease-out',
 				'float': 'float 6s ease-in-out infinite',
 				'spin-slow': 'spin-slow 10s linear infinite',
-				'pulse-subtle': 'pulse-subtle 3s ease-in-out infinite'
+				'pulse-subtle': 'pulse-subtle 3s ease-in-out infinite',
+				'pulse-slow': 'pulse-slow 7s ease-in-out infinite',
+				'shimmer': 'shimmer 1.8s infinite',
+				'gradient-pan': 'gradient-pan 6s ease infinite',
+				'aurora-drift': 'aurora-drift 18s ease-in-out infinite',
+				'rise-in': 'rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
+				'glow-ring': 'glow-ring 2.4s ease-out infinite'
 			}
 		}
 	},

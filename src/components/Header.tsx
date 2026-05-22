@@ -24,10 +24,11 @@ const Header: React.FC<HeaderProps> = ({ onPricingClick }) => {
   return (
     <header className="w-full py-4 px-4 sm:px-6 flex items-center justify-between border-b border-border animate-fade-in relative">
       <div className="flex items-center gap-2 sm:gap-3">
-        <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-gradient-to-br from-primary to-blue-400 flex items-center justify-center shadow-md">
-          <div className="h-3 w-3 sm:h-4 sm:w-4 bg-white rounded-sm transform rotate-45"></div>
+        <div className="relative h-9 w-9 sm:h-11 sm:w-11 rounded-2xl bg-gradient-to-br from-primary to-blue-400 flex items-center justify-center shadow-glow-sm ring-1 ring-white/20 clickable">
+          <div className="absolute -inset-1 rounded-2xl bg-primary/30 blur-md -z-10 animate-pulse-slow"></div>
+          <div className="h-3.5 w-3.5 sm:h-4 sm:w-4 bg-white rounded-[3px] transform rotate-45 shadow-sm"></div>
         </div>
-        <h1 className="text-xl sm:text-2xl font-medium">
+        <h1 className="text-xl sm:text-2xl font-display font-bold tracking-tight">
           <span className="text-gradient">AI</span> Model Creator
         </h1>
         {isSubscribed && !isMobile && (
@@ -46,17 +47,20 @@ const Header: React.FC<HeaderProps> = ({ onPricingClick }) => {
               Premium
             </UIBadge>
           )}
-          <Button 
-            variant="outline" 
-            size="sm" 
-            className="glass-button p-2" 
+          <Button
+            variant="outline"
+            size="sm"
+            className="glass-button p-2"
             onClick={toggleMobileMenu}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </Button>
-          
+
           {mobileMenuOpen && (
-            <div className="absolute top-full right-0 mt-2 w-56 rounded-md shadow-lg bg-white z-50 py-2 px-3 border border-border animate-fade-in">
+            <div id="mobile-menu" className="absolute top-full right-0 mt-2 w-56 max-w-[calc(100vw-2rem)] rounded-xl shadow-elevated bg-popover text-popover-foreground z-50 py-2 px-3 border border-border animate-scale-in">
               {user ? (
                 <>
                   <Button 
@@ -122,7 +126,7 @@ const Header: React.FC<HeaderProps> = ({ onPricingClick }) => {
           )}
         </div>
       ) : (
-        <div className="hidden sm:flex items-center gap-3">
+        <nav aria-label="Primary" className="hidden sm:flex items-center gap-3">
           {user ? (
             <>
               <Button 
@@ -152,16 +156,17 @@ const Header: React.FC<HeaderProps> = ({ onPricingClick }) => {
                 <Share2 className="h-4 w-4 mr-2" />
                 Share
               </Button>
-              <Link to="/account">
-                <Button 
-                  variant="outline" 
-                  size="sm" 
+              <Link to="/account" aria-label="Account">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  aria-label="Account"
                   className={`rounded-full p-2 ${isSubscribed ? "border-primary/50 bg-primary/10" : "glass-button"}`}
                 >
                   {isSubscribed ? (
-                    <Badge className="h-4 w-4 text-primary" />
+                    <Badge className="h-4 w-4 text-primary" aria-hidden="true" />
                   ) : (
-                    <User className="h-4 w-4" />
+                    <User className="h-4 w-4" aria-hidden="true" />
                   )}
                 </Button>
               </Link>
@@ -178,7 +183,7 @@ const Header: React.FC<HeaderProps> = ({ onPricingClick }) => {
               </Button>
             </Link>
           )}
-        </div>
+        </nav>
       )}
     </header>
   );

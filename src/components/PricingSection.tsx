@@ -65,7 +65,8 @@ const PricingSection: React.FC<PricingProps> = ({ onSubscribe, isProcessing }) =
   return (
     <div id="pricing" className="w-full py-12 scroll-mt-20 animate-fade-in">
       <div className="text-center mb-10">
-        <h2 className="text-3xl font-bold mb-3">Pricing Plans</h2>
+        <span className="eyebrow text-primary justify-center mb-3">Pricing</span>
+        <h2 className="text-3xl sm:text-4xl font-display font-bold mb-3 tracking-tight">Simple, honest pricing</h2>
         <p className="text-muted-foreground max-w-xl mx-auto">
           Choose a plan that works for you and start creating amazing 3D characters today.
         </p>
@@ -73,11 +74,11 @@ const PricingSection: React.FC<PricingProps> = ({ onSubscribe, isProcessing }) =
 
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Free Plan */}
-        <div className="glass-card relative rounded-xl p-6 flex flex-col h-full">
+        <div className="glass-card relative rounded-2xl p-7 flex flex-col h-full transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover">
           <div className="mb-6">
-            <h3 className="text-xl font-semibold">Free Plan</h3>
-            <div className="text-3xl font-bold mt-2">$0</div>
-            <p className="text-muted-foreground mt-2">Get started with basic features</p>
+            <h3 className="text-lg font-display font-semibold">Free Plan</h3>
+            <div className="text-4xl font-display font-bold mt-2 tabular-nums">$0</div>
+            <p className="text-muted-foreground mt-2 text-sm">Get started with basic features</p>
           </div>
           
           <div className="space-y-3 mb-8 flex-grow">
@@ -101,18 +102,19 @@ const PricingSection: React.FC<PricingProps> = ({ onSubscribe, isProcessing }) =
         </div>
 
         {/* Premium Plan */}
-        <div className="glass-card relative rounded-xl p-6 flex flex-col h-full border-primary/30 shadow-lg shadow-primary/10">
-          <div className="absolute -top-3 -right-3">
-            <div className="bg-primary text-primary-foreground text-sm font-medium px-3 py-1 rounded-full">
-              <Sparkles className="h-4 w-4 inline-block mr-1" />
-              Recommended
+        <div className="glass-card relative rounded-2xl p-7 flex flex-col h-full border-primary/40 shadow-glow transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+          <div className="pointer-events-none absolute -inset-px rounded-2xl bg-gradient-to-b from-primary/25 to-transparent -z-10 blur-[2px]" />
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+            <div className="bg-primary text-primary-foreground text-xs font-semibold tracking-wide px-3.5 py-1.5 rounded-full shadow-glow-sm flex items-center animate-glow-ring">
+              <Sparkles className="h-3.5 w-3.5 inline-block mr-1.5" />
+              RECOMMENDED
             </div>
           </div>
-          
-          <div className="mb-6">
-            <h3 className="text-xl font-semibold">Starter Package</h3>
-            <div className="text-3xl font-bold mt-2">$14 <span className="text-sm font-normal text-muted-foreground">/ month</span></div>
-            <p className="text-muted-foreground mt-2">Everything you need for unlimited creation</p>
+
+          <div className="mb-6 mt-2">
+            <h3 className="text-lg font-display font-semibold">Starter Package</h3>
+            <div className="text-4xl font-display font-bold mt-2 tabular-nums">$14 <span className="text-sm font-normal font-sans text-muted-foreground">/ month</span></div>
+            <p className="text-muted-foreground mt-2 text-sm">Everything you need for unlimited creation</p>
           </div>
           
           <div className="space-y-3 mb-8 flex-grow">
@@ -139,12 +141,12 @@ const PricingSection: React.FC<PricingProps> = ({ onSubscribe, isProcessing }) =
           </div>
           
           <div className="space-y-2">
-            <Button 
-              className="w-full bg-primary text-white hover:bg-primary/90"
+            <Button
+              className="w-full h-11 font-semibold bg-primary text-primary-foreground hover:bg-primary/90 btn-sheen shadow-glow-sm"
               onClick={onSubscribe}
               disabled={isProcessing}
             >
-              {isProcessing ? "Processing..." : "Subscribe Now"}
+              {isProcessing ? "Processing…" : "Subscribe Now"}
             </Button>
             
             {user && (
