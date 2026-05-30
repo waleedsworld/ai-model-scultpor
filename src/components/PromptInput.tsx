@@ -2,10 +2,11 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Sparkles, Lock } from "lucide-react";
+import { Sparkles, Lock, Wand2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { hasUsedFreeTrial } from "@/services/paymentAPI";
 import { useAuth } from '@/context/AuthContext';
+import PromptStudio, { PromptDraft } from './PromptStudio';
 
 interface PromptInputProps {
   onGenerate: (name: string, description: string, color: string) => void;
@@ -22,7 +23,19 @@ const PromptInput: React.FC<PromptInputProps> = ({
   const [description, setDescription] = useState('');
   const [color, setColor] = useState('blue');
   const [canUseFreeTrial, setCanUseFreeTrial] = useState(true);
+  const [isStudioOpen, setIsStudioOpen] = useState(false);
   const { toast } = useToast();
+
+  // Apply a draft assembled in the Prompt Studio into the form fields.
+  const handleApplyStudioDraft = (draft: PromptDraft) => {
+    setName(draft.name);
+    setDescription(draft.description);
+    setColor(draft.color);
+    toast({
+      title: "Prompt applied",
+      description: "Your studio-crafted prompt is ready — hit Generate when you like it.",
+    });
+  };
   const { user, isSubscribed } = useAuth();
 
   // Check if user has used their free trial
@@ -89,11 +102,30 @@ const PromptInput: React.FC<PromptInputProps> = ({
   return (
     <div className="w-full animate-fade-in">
       <div className="rounded-2xl glass-card p-6 mb-6">
-        <h2 className="text-lg font-medium mb-4">Create your 3D character</h2>
-        <p className="text-sm text-muted-foreground mb-6">
-          Describe your character in detail and our AI will generate it for you.
-        </p>
-        
+        <div className="flex items-start justify-between gap-4 mb-6">
+          <div>
+            <span className="eyebrow text-primary mb-3">
+              <Sparkles className="h-3.5 w-3.5" />
+              Step 01 · Describe
+            </span>
+            <h2 className="text-2xl font-display font-bold tracking-tight mb-1.5">Create your 3D character</h2>
+            <p className="text-sm text-muted-foreground">
+              Describe your character in detail and our AI will generate it for you.
+            </p>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="glass-button shrink-0"
+            onClick={() => setIsStudioOpen(true)}
+            disabled={isGenerating}
+          >
+            <Wand2 className="h-4 w-4 mr-2" />
+            Prompt Studio
+          </Button>
+        </div>
+
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <div>
             <label htmlFor="name" className="block text-sm font-medium mb-1">Character Name</label>
@@ -120,48 +152,69 @@ const PromptInput: React.FC<PromptInputProps> = ({
           </div>
 
           <div className="mt-2">
-            <label className="block text-sm font-medium mb-1">Primary Color</label>
-            <div className="flex flex-wrap gap-2">
+            <span id="color-label" className="block text-sm font-medium mb-1">Primary Color</span>
+            <div className="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="color-label">
               {colorOptions.map((colorOption) => (
                 <button
                   key={colorOption.value}
                   type="button"
+                  role="radio"
+                  aria-checked={color === colorOption.value}
                   onClick={() => setColor(colorOption.value)}
-                  className={`w-8 h-8 rounded-full border-2 ${
-                    color === colorOption.value ? 'border-white ring-2 ring-primary' : 'border-transparent'
+                  className={`w-9 h-9 rounded-full transition-all duration-300 hover:scale-110 shadow-sm ring-offset-2 ring-offset-background ${
+                    color === colorOption.value
+                      ? 'ring-2 ring-primary scale-110 shadow-md'
+                      : 'ring-1 ring-black/10 hover:ring-black/20'
                   }`}
                   style={{ backgroundColor: colorOption.value }}
                   disabled={isGenerating}
                   title={colorOption.name}
+                  aria-label={`${colorOption.name} primary color`}
                 />
               ))}
             </div>
           </div>
           
-          <Button 
-            type="submit" 
-            className={`mt-4 clickable ${!userCanSubmit ? 'bg-muted hover:bg-muted' : 'bg-primary text-white hover:bg-primary/90'}`}
+          <Button
+            type="submit"
+            size="lg"
+            className={`mt-4 h-12 text-base font-semibold clickable btn-sheen ${!userCanSubmit ? 'bg-muted hover:bg-muted text-muted-foreground' : 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow-sm'}`}
             disabled={isGenerating || !userCanSubmit}
+            aria-busy={isGenerating}
           >
             {!userCanSubmit ? (
               <>
-                <Lock className="h-4 w-4 mr-2" />
+                <Lock className="h-4 w-4 mr-2" aria-hidden="true" />
                 Upgrade to Generate
+              </>
+            ) : isGenerating ? (
+              <>
+                <span className="mr-2 h-4 w-4 rounded-full border-2 border-current border-t-transparent animate-spin" />
+                Generating…
               </>
             ) : (
               <>
-                <Sparkles className="h-4 w-4 mr-2" />
-                {isGenerating ? "Generating..." : "Generate Character"}
+                <Sparkles className="h-4 w-4 mr-2" aria-hidden="true" />
+                Generate Character
               </>
             )}
           </Button>
         </form>
         
-        <div className="mt-4 flex justify-between text-xs text-muted-foreground">
-          <p>Try: "A warrior with glowing armor and cosmic energy"</p>
-          <p>{description.length} / 200 characters</p>
+        <div className="mt-4 flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-center sm:gap-3 text-xs text-muted-foreground">
+          <p className="min-w-0 break-words">Try: <span className="text-foreground/70">"A warrior with glowing armor and cosmic energy"</span></p>
+          <p className="font-mono tabular-nums whitespace-nowrap shrink-0" aria-live="polite">
+            <span className="sr-only">Description length: </span>
+            {description.length} / 200
+          </p>
         </div>
       </div>
+
+      <PromptStudio
+        open={isStudioOpen}
+        onOpenChange={setIsStudioOpen}
+        onApply={handleApplyStudioDraft}
+      />
     </div>
   );
 };
