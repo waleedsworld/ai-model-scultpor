@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AI 3D Model Creator">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#dbeafe" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.16"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(256 262) scale(0.82)">
+    <path d="M0 -132 L118 -66 L0 0 L-118 -66 Z" fill="url(#top)"/>
+    <path d="M-118 -66 L0 0 L0 132 L-118 66 Z" fill="url(#left)"/>
+    <path d="M118 -66 L0 0 L0 132 L118 66 Z" fill="url(#right)"/>
+    <path d="M0 -132 L118 -66 L0 0 L-118 -66 Z M0 0 L0 132" fill="none" stroke="#1e3a8a" stroke-opacity="0.30" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M150 -118 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 l26 -10 Z" fill="#ffffff" opacity="0.95"/>
+  </g>
+</svg>

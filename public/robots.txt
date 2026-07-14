@@ -1,0 +1,11 @@
+# robots.txt for AI 3D Model Creator
+User-agent: *
+Allow: /
+Disallow: /account
+Disallow: /payment-redirect
+
+# Let social + search crawlers reach the OG assets
+Allow: /og-image.png
+Allow: /icon.svg
+
+Sitemap: https://ai-model-scultpor.pages.dev/sitemap.xml
